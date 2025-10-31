@@ -5,164 +5,180 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title><%= title || "Assine Já" %></title>
 <link rel="stylesheet" href="/css/site.css">
+
 <style>
-  :root{
-    --prim:#ff7a00;
-    --prim2:#ff3c00;
-    --cinza:#f2f2f2;
-    --cinzaB:#e6e6e6;
-    --texto:#333;
+  /* ===== namespace pra não brigar com /css/site.css ===== */
+  .assine { --prim:#ff7a00; --prim2:#ff3c00; --bg:#f4f5f7; --card:#fff; --line:#e6e8ee; --text:#1f2937; --muted:#6b7280; --ok:#10b981; }
+  .assine body, .assine * { box-sizing:border-box }
+  .assine { background:var(--bg); color:var(--text); font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial }
+
+  /* topo */
+  .assine .ass-top{background:linear-gradient(180deg,#fff,#fafafa);border-bottom:1px solid var(--line)}
+  .assine .ass-top__inner{max-width:900px;margin:0 auto;padding:22px 16px;text-align:center}
+  .assine .ass-top h1{margin:0;font-size:clamp(26px,4vw,40px);color:#d63b00;letter-spacing:.5px;text-transform:uppercase}
+  .assine .ass-top .sub{margin:.35rem 0 0;font-weight:800;font-size:clamp(14px,2.4vw,20px)}
+  .assine .ass-top .gar{margin-top:.2rem;color:#0a9c29;font-weight:900;text-decoration:underline}
+  .assine .ass-top .banner{margin-top:12px;background:linear-gradient(90deg,#ffa138,var(--prim));color:#fff;padding:10px 14px;border-radius:10px;font-weight:900}
+
+  /* grid principal */
+  .assine .ass-grid{max-width:1180px;margin:18px auto;padding:0 12px;display:grid;gap:20px;grid-template-columns:340px 1fr}
+  @media (max-width: 960px){ .assine .ass-grid{grid-template-columns:1fr} }
+
+  /* cartão base */
+  .assine .card{background:var(--card);border:1px solid var(--line);border-radius:12px;box-shadow:0 6px 18px rgba(0,0,0,.06)}
+  .assine .card--pad{padding:16px}
+
+  /* vantagens */
+  .assine .benefits h2{margin:0 0 10px;color:var(--prim);text-transform:uppercase;font-size:20px}
+  .assine .benefits ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+  .assine .benefits li{display:flex;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid #f2f3f7}
+  .assine .benefits li:last-child{border-bottom:0}
+  .assine .benefits .tick{width:22px;height:22px;border-radius:6px;border:2px solid var(--ok);position:relative}
+  .assine .benefits .tick:after{content:"";position:absolute;left:5px;top:2px;width:7px;height:12px;border:solid var(--ok);border-width:0 3px 3px 0;transform:rotate(45deg)}
+
+  /* steps */
+  .assine .step-hd{display:flex;align-items:center;gap:10px;padding:12px 14px;border-bottom:1px solid var(--line);background:#fafafa;border-radius:12px 12px 0 0;font-weight:900;text-transform:uppercase;color:#555}
+  .assine .badge{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(#ffa138,var(--prim));color:#fff;font-weight:900}
+
+  /* planos (card inteiro clicável) */
+  .assine .plans{padding:16px;display:grid;gap:12px}
+  .assine .plan{position:relative}
+  .assine .plan input{position:absolute;inset:0;opacity:0;cursor:pointer}
+  .assine .plan__box{
+    display:grid;grid-template-columns:1fr auto;gap:12px;align-items:center;
+    padding:14px;border:1px solid var(--line);border-radius:12px;background:#fff;transition:border-color .15s, box-shadow .15s;
   }
-  body{background:#eee;font-family:Arial,Helvetica,sans-serif;color:var(--texto);}
+  .assine .plan__left{display:flex;align-items:center;gap:12px}
+  .assine .plan__dot{width:18px;height:18px;border:2px solid #c6cad3;border-radius:50%;position:relative;flex:0 0 18px}
+  .assine .plan__name{font-weight:900;letter-spacing:.3px}
+  .assine .plan__price{font-size:30px;font-weight:900;color:#3b3b3b}
+  .assine .plan__price small{font-size:.55em;vertical-align:top}
+  .assine .plan__tag{position:absolute;right:10px;top:-12px;background:#fff;border:1px solid var(--line);border-radius:8px;padding:4px 8px;font-size:12px}
+  .assine .plan input:checked + .plan__box{border-color:var(--prim);box-shadow:0 6px 18px rgba(255,122,0,.2)}
+  .assine .plan input:checked + .plan__box .plan__dot{border-color:var(--prim)}
+  .assine .plan input:checked + .plan__box .plan__dot::after{content:"";position:absolute;inset:3px;border-radius:50%;background:var(--prim)}
 
-  /* faixa topo */
-  .ass-top{background:linear-gradient(180deg,#fff, #f7f7f7); border-bottom:1px solid #ddd;}
-  .ass-top .container{max-width:1180px;margin:0 auto;padding:18px 16px; text-align:center;}
-  .ass-top h1{margin:0;color:#d63b00;font-size:38px;letter-spacing:.5px;text-transform:uppercase;}
-  .ass-top .sub{margin:6px 0 0;font-weight:800;font-size:20px;color:#1b1b1b}
-  .ass-top .gar{margin-top:8px;color:#0a9c29;font-weight:900;text-decoration:underline;}
-
-  .container{max-width:1180px;margin:18px auto;padding:0 12px;display:grid;grid-template-columns: 320px 1fr;gap:18px}
-
-  /* coluna de vantagens */
-  .vantagens{background:#fff;border:1px solid #ddd;border-radius:6px;padding:14px}
-  .vantagens h2{margin:0 0 10px; color:#ff6a00; text-transform:uppercase; font-size:22px; text-shadow:0 1px 0 #fff}
-  .vantagens ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
-  .vantagens li{display:flex;align-items:center;gap:10px;border-bottom:1px solid #eee;padding:8px 0}
-  .vantagens li:last-child{border-bottom:0}
-  .vantagens .ic{width:22px;height:22px;border-radius:4px;background:linear-gradient(#ffa138,var(--prim));display:grid;place-items:center;color:#fff;font-weight:900}
-
-  /* coluna principal */
-  .content{display:grid;gap:16px}
-
-  .step{background:#fff;border:1px solid #ddd;border-radius:6px}
-  .step-hd{display:flex;align-items:center;gap:10px;padding:12px 14px;background:#f3f3f3;border-bottom:1px solid #ddd; font-weight:900; text-transform:uppercase; color:#5b5b5b}
-  .badge{width:26px;height:26px;border-radius:50%;background:linear-gradient(#ffa138,var(--prim));color:#fff;display:grid;place-items:center;font-weight:900}
-
-  /* bloco plano com borda arredondada e leve degradê */
-  .plan-wrap{padding:16px}
-  .plan-row{position:relative;display:grid;grid-template-columns:auto 1fr auto;align-items:center;
-            gap:12px;background:linear-gradient(#fff, #f5f5f5); border:1px solid #d9d9d9;border-radius:8px;
-            padding:10px 12px;margin-bottom:12px; box-shadow:inset 0 1px 0 #fff}
-  .plan-row .left{display:flex;align-items:center;gap:10px}
-  .plan-row input[type=radio]{width:20px;height:20px}
-  .plan-title{font-weight:900;letter-spacing:.3px}
-  .plan-price{font-size:32px; font-weight:900; color:#4b4b4b}
-  .plan-cents{font-size:.6em;vertical-align:top}
-  .pay-ic{position:absolute;right:10px;top:-12px;background:#fff;border:1px solid #ddd;border-radius:8px;padding:4px 8px;display:flex;gap:6px;align-items:center}
-  .pay-ic img{height:18px}
-
-  /* formulário cinza com “bevel” */
-  .form-wrap{padding:18px}
-  .box{background:linear-gradient(#f4f4f4,#e7e7e7);border:1px solid #d1d1d1;border-radius:8px; padding:16px; box-shadow:inset 0 1px 0 #fff}
-  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-  label.lbl{display:block;font-size:13px;font-weight:800;color:#555;margin:8px 0 6px}
-  .inp{width:100%;padding:12px 14px;border-radius:10px;border:1px solid #cfcfcf;background:#fff; box-shadow:inset 0 2px 3px rgba(0,0,0,.06)}
-  .hint{font-size:12px;color:#666;margin-top:8px;text-align:center}
-
-  .cta-line{text-align:center;padding:8px 0 20px}
-  .btn-lg{display:inline-flex;align-items:center;gap:10px;padding:14px 26px;border-radius:10px;color:#fff;border:1px solid rgba(0,0,0,.1);
-          background:linear-gradient(#ffa138,var(--prim)); box-shadow:0 10px 24px rgba(255,106,0,.35), inset 0 2px 0 rgba(255,255,255,.25);
-          font-weight:900;text-transform:uppercase;font-size:22px}
-  .btn-lg:hover{transform:translateY(-1px)}
-  .lock{width:22px;height:22px;background:#fff2;border-radius:6px;display:grid;place-items:center}
-
-  @media (max-width: 960px){
-    .container{grid-template-columns:1fr}
+  /* form */
+  .assine .form{padding:16px}
+  .assine .fields{display:grid;gap:14px}
+  @media (min-width:720px){ .assine .fields{grid-template-columns:1fr 1fr} .assine .span-2{grid-column:1 / -1} }
+  .assine label{font-size:13px;font-weight:800;color:#555;margin:8px 0 6px;display:block}
+  .assine input[type=text], .assine input[type=email], .assine input[type=password]{
+    width:100%;height:46px;border:1px solid #cfd3db;border-radius:10px;padding:0 12px;background:#fff;color:var(--text);outline:none;transition:border-color .15s, box-shadow .15s;
   }
+  .assine input:focus{border-color:var(--prim);box-shadow:0 0 0 3px rgba(255,122,0,.15)}
+  .assine .hint{font-size:12.5px;color:var(--muted);text-align:center;margin-top:6px}
+
+  /* CTA */
+  .assine .cta-wrap{text-align:center;padding:10px 0 22px}
+  .assine .btn{
+    display:inline-flex;align-items:center;gap:10px;justify-content:center;width:100%;
+    height:54px;border:0;border-radius:12px;color:#fff;background:linear-gradient(#ffa138,var(--prim));
+    font-weight:900;text-transform:uppercase;letter-spacing:.6px;box-shadow:0 10px 24px rgba(255,122,0,.35), inset 0 2px 0 rgba(255,255,255,.25);
+    cursor:pointer;transition:transform .05s ease;
+  }
+  .assine .btn:active{transform:translateY(1px)}
 </style>
 </head>
-<body>
 
+<body class="assine">
   <section class="ass-top">
-    <div class="container" style="display:block">
+    <div class="ass-top__inner">
       <h1>ASSINE JÁ!</h1>
       <div class="sub">LIBERAÇÃO IMEDIATA DO ACESSO!</div>
       <div class="gar">GARANTIDO!</div>
-      <div style="margin-top:12px;background:linear-gradient(90deg,#ffa138,var(--prim));color:#fff;padding:10px 14px;border-radius:6px;font-weight:900;text-shadow:0 1px 0 rgba(0,0,0,.2)">
-        É muito simples ser um assinante. Tenha acesso a mais de <b>60 Atrações Incríveis!</b>
-      </div>
+      <div class="banner">É muito simples ser um assinante. Tenha acesso a mais de <b>60 Atrações Incríveis!</b></div>
     </div>
   </section>
 
-  <div class="container">
-    <!-- coluna vantagens -->
-    <aside class="vantagens">
+  <div class="ass-grid">
+    <!-- BENEFÍCIOS -->
+    <aside class="card card--pad benefits">
       <h2>Vantagens aos assinantes</h2>
       <ul>
-        <li><span class="ic">✓</span> Mais de 60 Atrações</li>
-        <li><span class="ic">✓</span> +5000 horas de vídeos</li>
-        <li><span class="ic">✓</span> Centenas de quadrinhos</li>
-        <li><span class="ic">✓</span> Downloads ilimitados</li>
-        <li><span class="ic">✓</span> Atualizações diárias</li>
-        <li><span class="ic">✓</span> Compatível com dispositivos</li>
-        <li><span class="ic">✓</span> Liberação imediata do acesso</li>
-        <li><span class="ic">✓</span> 100% seguro</li>
-        <li><span class="ic">✓</span> Sigilo e discrição</li>
+        <li><span class="tick"></span> Mais de 60 Atrações</li>
+        <li><span class="tick"></span> +5000 horas de vídeos</li>
+        <li><span class="tick"></span> Centenas de quadrinhos</li>
+        <li><span class="tick"></span> Downloads ilimitados</li>
+        <li><span class="tick"></span> Atualizações diárias</li>
+        <li><span class="tick"></span> Compatível com dispositivos</li>
+        <li><span class="tick"></span> Liberação imediata do acesso</li>
+        <li><span class="tick"></span> 100% seguro</li>
+        <li><span class="tick"></span> Sigilo e discrição</li>
       </ul>
     </aside>
 
-    <!-- coluna principal -->
-    <section class="content">
-
+    <!-- FORMULÁRIO -->
+    <section>
       <!-- Passo 1 -->
-      <div class="step">
+      <div class="card">
         <div class="step-hd"><span class="badge">1</span> Escolha seu plano de assinatura</div>
-        <div class="plan-wrap">
-          <div class="plan-row">
-            <div class="left">
-              <input type="radio" name="plano" id="plano_pix">
-              <label for="plano_pix" class="plan-title">1 MÊS DE ACESSO</label>
+        <div class="plans">
+          <label class="plan">
+            <input type="radio" name="plano" id="plano_pix" checked>
+            <div class="plan__box">
+              <div class="plan__left">
+                <span class="plan__dot"></span>
+                <span class="plan__name">1 mês de acesso</span>
+              </div>
+              <div class="plan__price">39,<small>90</small></div>
+              <span class="plan__tag">PIX</span>
             </div>
-            <div></div>
-            <div class="plan-price">39,<span class="plan-cents">90</span></div>
-            <div class="pay-ic"><img src="hq/icon-PX.jpg" alt="Pix"></div>
-          </div>
+          </label>
 
-          <div class="plan-row">
-            <div class="left">
-              <input type="radio" name="plano" id="plano_cc">
-              <label for="plano_cc" class="plan-title">1 MÊS DE ACESSO</label>
+          <label class="plan">
+            <input type="radio" name="plano" id="plano_cc">
+            <div class="plan__box">
+              <div class="plan__left">
+                <span class="plan__dot"></span>
+                <span class="plan__name">1 mês de acesso</span>
+              </div>
+              <div class="plan__price">39,<small>90</small></div>
+              <span class="plan__tag">Cartão</span>
             </div>
-            <div></div>
-            <div class="plan-price">39,<span class="plan-cents">90</span></div>
-            <div class="pay-ic"><img src="hq/icon-CC.jpg" alt="Cartão"></div>
-          </div>
+          </label>
         </div>
       </div>
 
       <!-- Passo 2 -->
-      <div class="step">
+      <div class="card">
         <div class="step-hd"><span class="badge">2</span> Escolha seus dados de acesso</div>
-        <div class="form-wrap">
-          <div class="box">
-            <div class="grid2">
-              <div>
-                <label class="lbl">Nome e Sobrenome</label>
-                <input class="inp" type="text" placeholder="Digite seu nome e sobrenome">
-              </div>
-              <div>
-                <label class="lbl">CPF</label>
-                <input class="inp" type="text" placeholder="Digite seu CPF">
-              </div>
-              <div style="grid-column:1/-1">
-                <label class="lbl">E-mail (será o seu login de acesso)</label>
-                <input class="inp" type="email" placeholder="Digite seu e-mail">
-              </div>
-              <div style="grid-column:1/-1">
-                <label class="lbl">Senha (de 6 a 12 caracteres, somente letras e números)</label>
-                <input class="inp" type="password" placeholder="Digite sua senha">
-              </div>
+        <div class="form">
+          <div class="fields">
+            <div>
+              <label for="nome">Nome e Sobrenome</label>
+              <input id="nome" type="text" class="input" placeholder="Digite seu nome e sobrenome" required>
+            </div>
+            <div>
+              <label for="cpf">CPF</label>
+              <input id="cpf" type="text" inputmode="numeric" pattern="[0-9\.\\-]{11,14}" placeholder="Digite seu CPF" required>
+            </div>
+            <div class="span-2">
+              <label for="email">E-mail (será o seu login de acesso)</label>
+              <input id="email" type="email" placeholder="Digite seu e-mail" required>
+            </div>
+            <div class="span-2">
+              <label for="senha">Senha (de 6 a 12 caracteres, somente letras e números)</label>
+              <input id="senha" type="password" minlength="6" maxlength="12" pattern="[A-Za-z0-9]{6,12}" placeholder="Digite sua senha" required>
             </div>
           </div>
-          <div class="hint">Confira os seus dados antes de clicar no botão abaixo.</div>
-          <div class="cta-line">
-            <a href="#" class="btn-lg"><span class="lock">🔒</span> ASSINAR AGORA</a>
+
+          <p class="hint">Confira os seus dados antes de clicar no botão abaixo.</p>
+
+          <div class="cta-wrap">
+            <button class="btn" type="submit"><span aria-hidden="true">🔒</span> Assinar agora</button>
           </div>
         </div>
       </div>
-
     </section>
   </div>
+  <footer class="site-footer">
+  <div class="container footer-nav">
+    <a href="/assine">ASSINE JÁ</a>
+    <a href="/login">ASSINANTES</a>
+    <a href="/duvidas" onclick="return openDuvidas(event)">DÚVIDAS</a>
+    <a href="/contato" onclick="return openContato(event)">CONTATO</a>
+  </div>
+</footer>
 </body>
 </html>

@@ -11,6 +11,102 @@
   background:#fff;
   box-shadow:0 2px 10px rgba(0,0,0,.06);
 }
+/* container principal */
+.categorias {
+  background: #fff;
+  border-radius: 16px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
+  padding: 20px;
+  width: 240px;
+  font-family: "Montserrat", Arial, sans-serif;
+}
+
+.categorias h3 {
+  font-size: 16px;
+  font-weight: 800;
+  color: #444;
+  margin-bottom: 14px;
+  letter-spacing: 0.5px;
+}
+
+/* lista de botões */
+.categorias ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 10px;
+}
+
+/* botão */
+.categorias li a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  text-decoration: none;
+  color: #fff;
+  background: linear-gradient(90deg, #ff7a00, #ff5500);
+  padding: 12px 14px;
+  border-radius: 10px;
+  font-weight: 700;
+  font-size: 14px;
+  letter-spacing: 0.4px;
+  box-shadow: 0 2px 6px rgba(255, 100, 0, 0.2);
+  transition: all 0.25s ease;
+}
+
+/* ícone decorativo opcional (seta) */
+.categorias li a::after {
+  content: "›";
+  font-weight: bold;
+  font-size: 14px;
+  opacity: 0.6;
+}
+/* ===== MENU BONITO (override) ===== */
+.catmenu{width:260px; background:#fff; border:1px solid #e6e6e6; border-radius:14px; box-shadow:0 6px 18px rgba(0,0,0,.06); overflow:hidden}
+.catmenu-bar{background:#ff7a00;color:#fff;font-weight:900;letter-spacing:.3px;padding:12px 14px;border-bottom:3px solid #d86a00;display:flex;align-items:center;gap:10px}
+.catmenu-cats{list-style:none;margin:0;padding:14px;display:grid;gap:10px;background:#fff;border:0}
+
+/* botão “pílula” */
+.catmenu-cats a{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:12px 14px;border-radius:12px;font-weight:800;text-decoration:none;
+  color:#fff;background:linear-gradient(90deg,#ff7a00,#ff5900);
+  box-shadow:0 2px 6px rgba(255,100,0,.22);
+  transition:transform .18s ease, box-shadow .18s ease, filter .18s ease;
+}
+.catmenu-cats a::after{content:"›";opacity:.7;font-weight:900}
+
+/* hover */
+.catmenu-cats a:hover{transform:translateX(3px);box-shadow:0 4px 12px rgba(255,122,0,.28);filter:saturate(1.05)}
+
+/* ativo e desabilitado */
+.catmenu-cats li.is-active a{background:#f3f4f6;color:#333;box-shadow:inset 0 0 0 2px #ff7a00}
+.catmenu-cats li.disabled a{background:#f1f1f1;color:#bbb;box-shadow:none;cursor:not-allowed}
+
+/* opcional: cores por categoria (se quiser variar) */
+.catmenu-cats .amadoras   a{ background:linear-gradient(90deg,#ff5a9a,#ff256f) }
+.catmenu-cats .animadas   a{ background:linear-gradient(90deg,#00c2ff,#008bff) }
+.catmenu-cats .cartoons   a{ background:linear-gradient(90deg,#8f67ff,#6a35c9) }
+.catmenu-cats .parodias   a{ background:linear-gradient(90deg,#ffb100,#ff7a00) }
+.catmenu-cats .quadrinhos a{ background:linear-gradient(90deg,#1bd870,#14b45a) }
+.catmenu-cats .tematicas  a{ background:linear-gradient(90deg,#00a9ff,#006bff) }
+.catmenu-cats .variadas   a{ background:linear-gradient(90deg,#ff7a00,#ff3c00) }
+
+/* hover */
+.categorias li a:hover {
+  transform: translateX(4px);
+  background: linear-gradient(90deg, #ff8f26, #ff6a00);
+  box-shadow: 0 4px 10px rgba(255, 122, 0, 0.25);
+}
+
+/* item desativado */
+.categorias li.disabled a {
+  background: #f3f3f3;
+  color: #bbb;
+  cursor: not-allowed;
+  box-shadow: none;
+}
 
 /* faixa laranja do topo */
 .catmenu-bar{
@@ -105,13 +201,15 @@
 
 .mh-drop{
   position:absolute; left:0; right:0;
-  border-top:1px solid #f0f0f0;
-  box-shadow:0 20px 40px rgba(0,0,0,.15);
+  border-top:1px solid #d8a473;
+  box-shadow:0 20px 40px rgba(226, 3, 3, 0.15);
   z-index:999; overflow:hidden;
+  width: 500px;
+  left: 200px;
   opacity:0; transform:translateY(-8px);
   transition:opacity .18s ease, transform .18s ease;
 }
-.mh-drop.is-open{ opacity:1; transform:translateY(0);background-color: rgb(253, 249, 249) ;width: 800px;}
+.mh-drop.is-open{ opacity:1; transform:translateY(0);background-color: rgb(247, 244, 241) ;border-radius: 16px;border: 2px solid #ff7a00;}
 
 /* conteúdo */
 .mh-nav{
@@ -176,6 +274,7 @@
   content:""; position:absolute; inset:-16px -18px -18px -18px; border-radius:14px;
   background:linear-gradient(90deg, rgba(0,0,0,.55), rgba(0,0,0,0));
   z-index:-1;
+  left: 900px;
 }
 
 .bo-title{ margin:0 0 6px; font-size:40px; line-height:1.05; font-weight:800;color: white; }
@@ -187,6 +286,14 @@
   border-radius:6px; box-shadow:0 6px 16px rgba(0,0,0,.3);
   border:2px solid rgba(255,255,255,.15);
 }
+
+
+
+
+
+
+
+
 
 /* Botão laranja com gradiente + “play” */
 .bo-cta{
@@ -939,6 +1046,14 @@ strong.tf-strip-title {
   border-radius:10px;
   box-shadow:0 4px 16px rgba(0,0,0,.25);
 }
+
+
+
+
+
+
+
+
 
 
 /* Responsivo */
