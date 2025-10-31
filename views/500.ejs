@@ -1,0 +1,15 @@
+<!-- views/500.ejs -->
+<section class="hero">
+  <div>
+    <h1 style="margin:0 0 8px">Erro interno</h1>
+    <p class="muted">Algo quebrou no servidor. Tente novamente.</p>
+    <% if (typeof error !== "undefined") { %>
+      <pre style="margin-top:12px;background:#0f0f14;padding:12px;border-radius:12px;border:1px solid var(--stroke);overflow:auto">
+<%= (error && (error.stack || error.message)) || '' %>
+      </pre>
+    <% } %>
+    <div class="cta" style="margin-top:12px">
+      <a class="btn" href="/">Voltar para a Home</a>
+    </div>
+  </div>
+</section>

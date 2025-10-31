@@ -1,0 +1,11 @@
+
+<h2>Área de Downloads</h2>
+<p style="color:var(--muted)">Disponível para usuários logados.</p>
+<div class="grid">
+  <% downloads.forEach(d => { %>
+    <div class="card">
+      <div style="font-weight:700"><%= d.title %></div>
+      <p><a class="btn" href="<%= d.file_url %>" target="_blank" rel="noopener">Baixar</a></p>
+    </div>
+  <% }) %>
+</div>

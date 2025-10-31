@@ -1,0 +1,12 @@
+
+<h2>Minha conta</h2>
+<div class="card">
+  <p><strong>Nome:</strong> <%= user.name %></p>
+  <p><strong>E-mail:</strong> <%= user.email %></p>
+  <p><strong>Assinante:</strong> <%= user.is_subscriber ? 'Sim' : 'Não' %></p>
+  <% if (!user.is_subscriber) { %>
+    <form method="post" action="/account/subscribe">
+      <button class="btn" type="submit">Ativar assinatura (demo)</button>
+    </form>
+  <% } %>
+</div>

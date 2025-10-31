@@ -1,0 +1,145 @@
+
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Área do Assinante</title>
+  <link rel="stylesheet" href="/css/site.css" />
+  <style>
+    :root{
+      --bg-a:#ff8a34; /* topo do gradiente */
+      --bg-b:#ff6a00; /* base do gradiente */
+      --card:#222;    /* lateral escura */
+      --panel:#ececec;/* painel do formulário */
+      --text:#fff;
+      --muted:#cbd5e1;
+      --accent:#ff6a00; /* laranja do botão */
+    }
+
+    /* Hero de fundo com gradiente e marcas d'água */
+    .login-hero{
+      min-height:100vh; display:grid; place-items:start center; padding-top:56px;
+      background:linear-gradient(180deg,var(--bg-a),var(--bg-b));
+      position:relative; overflow:hidden;
+    }
+    .login-hero::before{
+      content:""; position:absolute; inset:0; opacity:.08; pointer-events:none;
+      background-image:radial-gradient(rgba(0,0,0,.25) 0 0), url('/hq/logo-watermark.png');
+      background-repeat:repeat; background-size: 340px auto; filter:contrast(80%);
+    }
+
+    /* Logo grande no topo */
+    .login-logo{ width:min(340px, 60vw); margin:12px auto 24px; display:block; }
+
+    /* Card central: grid com 2 colunas */
+    .login-card{ width:min(980px, 92vw); margin:0 auto 48px; background:#111; border-radius:12px;
+      box-shadow:0 24px 80px rgba(0,0,0,.35); position:relative; overflow:hidden; }
+    .login-card-inner{ display:grid; grid-template-columns: 1.1fr .9fr; gap:0; }
+
+    /* Painel esquerdo: formulário claro */
+    .login-form-panel{ background:var(--panel); padding:28px; }
+    .login-form-panel .panel{ background:#f3f3f3; border-radius:6px; padding:18px; border:1px solid #ddd; }
+    .login-form-title{ text-align:center; font-weight:800; color:#e65c00; letter-spacing:.4px; margin:4px 0 16px; }
+    .login-label{ display:block; font-weight:800; color:#7a7a7a; margin:10px 0 6px; }
+    .login-input{ width:100%; background:#e9f0fa; border:1px solid #d9e3f5; border-radius:4px; padding:14px 12px; font-size:16px; }
+
+    .login-actions{ margin-top:16px; display:grid; gap:14px; }
+    .login-btn{
+      display:block; width:100%; text-align:center; color:#fff; font-weight:900; text-transform:uppercase;
+      border:0; border-radius:8px; padding:14px 16px; cursor:pointer; letter-spacing:.3px;
+      background:linear-gradient(#ffa138, var(--accent));
+      box-shadow:0 10px 24px rgba(255,106,0,.35), inset 0 2px 0 rgba(255,255,255,.25);
+    }
+    .login-btn:hover{ transform:translateY(-1px); box-shadow:0 12px 26px rgba(255,106,0,.45), inset 0 2px 0 rgba(255,255,255,.3); }
+
+    .login-forgot{ text-align:center; font-size:13px; color:#6b7280; text-decoration:underline; }
+
+    /* Painel direito: benefícios */
+    .login-benefits{ background:var(--card); color:var(--text); padding:28px 28px 28px 24px; }
+    .benefits-title{ font-size:26px; font-weight:900; margin:0 0 4px; }
+    .benefits-sub{ color:#9ca3af; font-size:22px; font-weight:800; text-transform:uppercase; letter-spacing:.4px; margin:0 0 18px; }
+    .benefits-list{ list-style:none; padding:0; margin:0; display:grid; gap:16px; }
+    .benefits-item{ display:flex; align-items:center; gap:12px; }
+    .benefits-item .tick{ width:22px; height:22px; border-radius:6px; background:linear-gradient(#ffa138,var(--accent)); display:grid; place-items:center; box-shadow:0 2px 6px rgba(0,0,0,.3); }
+    .benefits-item .tick svg{ fill:#fff; }
+    .benefits-item span{ color:#e5e7eb; }
+
+    .aside-cta-title{ margin-top:22px; color:#9ca3af; font-size:24px; font-weight:900; text-transform:uppercase; }
+
+    /* rodapé do card, sombra de contorno cinza claro como no print */
+    .login-card::after{ content:""; position:absolute; inset:8px; border-radius:10px; pointer-events:none; border:1px solid rgba(255,255,255,.06); }
+
+    /* Responsivo */
+    @media (max-width: 900px){ .login-card-inner{ grid-template-columns:1fr; } .login-benefits{ order:2; } }
+  </style>
+</head>
+<body>
+  <main class="login-hero">
+    <img class="login-logo" src="/hq/logosite.png" alt="Logo" />
+
+    <section class="login-card">
+      <div class="login-card-inner">
+        <!-- Esquerda: formulário -->
+        <div class="login-form-panel">
+          <div class="panel">
+            <h3 class="login-form-title">LOGIN DO ASSINANTE</h3>
+            <form method="post" action="/login">
+              <label for="email" class="login-label">E-MAIL:</label>
+              <input id="email" name="email" type="email" class="login-input" placeholder="seu@email.com" required />
+
+              <label for="senha" class="login-label">SENHA:</label>
+              <input id="senha" name="password" type="password" class="login-input" placeholder="••••••••" required />
+
+              <!-- reCAPTCHA placeholder -->
+              
+
+              <div class="login-actions">
+                <button type="submit" class="login-btn">Login</button>
+                <a class="login-forgot" href="/esqueci">Esqueci a senha</a>
+              </div>
+            </form>
+          </div>
+        </div>
+
+        <!-- Direita: benefícios -->
+        <aside class="login-benefits">
+          <h3 class="benefits-title">AINDA NÃO É ASSINANTE?</h3>
+          <div class="benefits-sub">ASSINE JÁ E TENHA:</div>
+          <ul class="benefits-list">
+            <li class="benefits-item">
+              <span class="tick" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16"><path d="M20 6L9 17l-5-5"/></svg></span>
+              <span>Atualizações diárias</span>
+            </li>
+            <li class="benefits-item">
+              <span class="tick" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16"><path d="M20 6L9 17l-5-5"/></svg></span>
+              <span>Novas atrações todo mês</span>
+            </li>
+            <li class="benefits-item">
+              <span class="tick" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16"><path d="M20 6L9 17l-5-5"/></svg></span>
+              <span>Downloads ilimitados</span>
+            </li>
+            <li class="benefits-item">
+              <span class="tick" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16"><path d="M20 6L9 17l-5-5"/></svg></span>
+              <span>Conteúdo 100% exclusivo</span>
+            </li>
+            <li class="benefits-item">
+              <span class="tick" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16"><path d="M20 6L9 17l-5-5"/></svg></span>
+              <span>+5.000 horas de vídeos em HD</span>
+            </li>
+            <li class="benefits-item">
+              <span class="tick" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16"><path d="M20 6L9 17l-5-5"/></svg></span>
+              <span>Suporte 24h</span>
+            </li>
+          </ul>
+          <h3 class="aside-cta-title">ASSINE JÁ</h3>
+        </aside>
+
+      </div>
+    </section>
+  </main>
+
+  <!-- reCAPTCHA (substitua SEU_SITE_KEY no HTML) -->
+  <script src="https://www.google.com/recaptcha/api.js" async defer></script>
+</body>
+</html>

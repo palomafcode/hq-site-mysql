@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="utf-8">
+  <title><%= title %></title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="/css/site.css">
+
+  <!-- Estilos mínimos do modal (independente do site.css) -->
+  <style>
+    .md-overlay{position:fixed;inset:0;background:rgba(0,0,0,.55);backdrop-filter:blur(2px);z-index:1000}
+    .md{position:fixed;left:50%;top:5%;transform:translateX(-50%);width:min(860px,92vw);max-height:88vh;
+        background:#fff;border-radius:10px;box-shadow:0 20px 60px rgba(0,0,0,.35);z-index:1001;display:flex;flex-direction:column;overflow:hidden;border:1px solid #e5e7eb}
+    .md[hidden],.md-overlay[hidden]{display:none!important}
+    .md-title{margin:0;padding:14px 18px;text-align:center;color:#ff6a00;font-size:24px;font-weight:900;text-transform:uppercase;border-bottom:1px solid #eee}
+    .md-body{padding:16px;overflow:auto;line-height:1.5;color:#333}
+    .md-body h3{margin:18px 0 6px;font-size:16px;color:#111}
+    .md-body p{margin:6px 0 10px}
+    .md-body a{color:#ff6a00;font-weight:700;text-decoration:underline}
+    .md-foot{padding:10px 14px;text-align:center;color:#555;background:#fafafa;border-top:1px solid #eee;font-size:13px}
+    .md-close{position:absolute;top:8px;right:10px;width:34px;height:34px;border-radius:50%;border:0;cursor:pointer;background:#f2f2f2;color:#444;font-size:22px;display:grid;place-items:center}
+    .md-close:hover{background:#e9e9e9}
+    body.md-open{overflow:hidden}
+
+    /* Overlay do banner principal */
+    .banner-overlay{position:absolute; inset:auto 0 0 0; padding:16px; color:#fff; background:linear-gradient(180deg,transparent 0%, rgba(0,0,0,.55) 40%, rgba(0,0,0,.8) 100%);}
+    .tf-hero-lg{position:relative; display:block}
+    .bo-title{margin:0 0 6px; font-size:28px; line-height:1.1}
+    .bo-sub{margin:0 0 10px; opacity:.9}
+    .bo-thumbs{display:flex; gap:10px; margin-bottom:12px}
+    .bo-thumbs img{width:120px; height:72px; object-fit:cover; border-radius:6px; border:1px solid rgba(255,255,255,.2)}
+    .bo-cta{display:inline-flex; align-items:center; gap:8px; padding:12px 18px; background:linear-gradient(#ffa138,#ff7a00); color:#fff; border-radius:10px; font-weight:900}
+    .bo-cta:hover{filter:brightness(1.05)}
+  </style>
+</head>
+
+<body>
+<header class="tf-header" role="banner">
+  <!-- Barra branca superior -->
+  <div class="tf-nav">
+    <div class="container tf-nav-inner">
+      <a href="/" class="tf-logo" aria-label="Portal HQ - Início">
+        <img src="/hq/logosite.png" alt="EROHQ" class="logo-img">
+      </a>
+
+      <nav class="tf-tabs" aria-label="Navegação principal">
+        <a href="/" class="tf-tab">Home</a>
+        
+        <!-- importantíssimo: onclick mata a navegação e abre o modal -->
+        <a href="/duvidas" class="tf-tab" id="open-duvidas" onclick="return openDuvidas(event)">Dúvidas</a>
+        <!-- Header -->
+<a href="/contato" class="tf-tab" onclick="return openContato(event)">Contato</a>
+
+
+
+
+      </nav>
+
+      <div class="tf-ctas">
+        <a href="/login" class="tf-btn tf-btn-ghost">ASSINANTES</a>
+        <a href="/assine" class="tf-btn tf-btn-primary">ASSINE JÁ</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Faixa laranja secundária -->
+  <div class="container tf-strip-inner">
+    <button class="mh-btn" aria-expanded="false" aria-controls="mh-drop" aria-label="Abrir menu">
+      <span class="mh-line"></span><span class="mh-line"></span><span class="mh-line"></span>
+    </button>
+    <strong class="tf-strip-title">MENU DE ATRAÇÕES</strong>
+    <div class="tf-strip-spacer"></div>
+  </div>
+
+  <!-- Dropdown do hambúrguer -->
+  <div id="mh-drop" class="mh-drop" hidden>
+    <div class="mh-sep">Categorias</div>
+    <div class="mh-cats">
+      <% (categories || []).forEach(c => { %>
+        <a class="mh-cat" href="<%= c.href %>"><%= c.name %></a>
+      <% }) %>
+    </div>
+  </div>
+  <div class="mh-backdrop" hidden></div>
+
+  <!-- Menu lateral -->
+  <section class="catmenu" aria-hidden="true">
+    <div class="catmenu-grid">
+      <ul class="catmenu-cats">
+        <li class="amadoras is-active"><a href="#">Amadoras</a></li>
+        <li class="animadas"><a href="#">Animadas</a></li>
+        <li class="cartoons"><a href="#">Cartoons</a></li>
+        <li class="games"><a href="#">Games</a></li>
+        <li class="parodias"><a href="#">Paródias</a></li>
+        <li class="polemicas"><a href="#">Polêmicas</a></li>
+        <li class="quadrinhos"><a href="#">Quadrinhos</a></li>
+        <li class="tematicas"><a href="#">Temáticas</a></li>
+        <li class="variadas"><a href="#">Variadas</a></li>
+      </ul>
+
+      <div class="catmenu-panel">
+        <ol class="catmenu-list">
+          <li><a href="#">33. 69 Táxi</a></li>
+          <li><a href="#">40. Balada Proibida</a></li>
+          <li><a href="#">48. Flagras Reais de Vizinhas</a></li>
+          <li><a href="#">49. Faveladas</a></li>
+          <li><a href="#">51. Buraco Surpresa</a></li>
+          <li><a href="#">69. Flagras Reais de Empregadas</a></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+</header>
+
+<main id="main" role="main">
+  <!-- HERO -->
+  <section class="tf-hero">
+    <div class="container">
+      <div class="tf-hero-grid">
+        <% if (highlights && highlights[0]) { const h = highlights[0]; %>
+          <a class="tf-hero-lg" href="<%= h.href %>">
+            <div class="tf-frame">
+              <img src="<%= h.image_url %>" alt="<%= h.title %>" loading="lazy"
+                   onerror="this.onerror=null;this.src='/img/placeholder-16x9.jpg'">
+            </div>
+
+            <!-- overlay do banner -->
+            <div class="banner-overlay">
+              <h2 class="bo-title"><%= h.title || 'Título da atração' %></h2>
+              <p class="bo-sub"><%= h.desc || 'Sr. Carlos fica excitado observando a novinha' %></p>
+
+              <div class="bo-thumbs">
+                <% (h.thumbs || []).slice(0,2).forEach(t => { %>
+                  <img src="<%= t %>" alt="Prévia" loading="lazy">
+                <% }) %>
+              </div>
+
+              <a class="bo-cta" href="<%= h.href %>" onclick="event.stopPropagation()">
+                <span class="bo-cta-ic" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="20" height="20">
+                    <circle cx="12" cy="12" r="11" fill="white" opacity=".25"/>
+                    <polygon points="10,8 18,12 10,16" fill="white"/>
+                  </svg>
+                </span>
+                CONFIRA AGORA!
+              </a>
+            </div>
+          </a>
+        <% } %>
+
+        <div class="tf-hero-side">
+          <% (highlights || []).slice(1,4).forEach(h => { %>
+            <a class="tf-hero-sm" href="<%= h.href %>">
+              <div class="tf-frame">
+                <img src="<%= h.image_url %>" alt="<%= h.title %>" loading="lazy"
+                     onerror="this.onerror=null;this.src='/img/placeholder-16x9.jpg'">
+                <div class="tf-ribbon"><span><%= h.title %></span></div>
+              </div>
+            </a>
+          <% }) %>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CARROSSEL ATRACOES -->
+  <section class="tf-attractions-classic">
+    <div class="container">
+      <div class="tf-at-carousel">
+        <button class="at-btn prev" aria-label="Anterior">‹</button>
+
+        <div class="tf-at-track">
+          <% (attractions || []).forEach(a => { %>
+            <article class="tf-at-card">
+              <div class="tf-at-logo">
+                <% if (a.logo_url) { %><img src="<%= a.logo_url %>" alt="<%= a.name %>"><% } %>
+              </div>
+
+              <div class="tf-at-banner">
+                <div class="tf-at-strip-top" style="background:<%= a.color || '#18a51b' %>"></div>
+                <img src="<%= a.image_url %>" alt="<%= a.name %>" loading="lazy"
+                     onerror="this.onerror=null;this.src='/img/placeholder-16x9.jpg'">
+              </div>
+
+              <div class="tf-at-titlebar"><h3><%= a.title || a.name || 'Atração' %></h3></div>
+
+              <% if (a.desc) { %><p class="tf-at-desc"><%= a.desc %></p><% } %>
+              <div class="tf-at-meta"><%= a.count ? (a.count + ' itens') : (a.meta || '') %></div>
+
+              <div class="tf-at-ctas">
+                <a class="tf-btn-ghost-orn" href="<%= a.href || '#' %>">VEJA MAIS</a>
+                <a class="tf-btn-orn" href="/assine">ASSINE JÁ!</a>
+              </div>
+            </article>
+          <% }) %>
+        </div>
+
+        <button class="at-btn next" aria-label="Próximo">›</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- SCREAMER -->
+  <section class="tf-screamer">
+    <div class="container">
+      <h1 class="tf-screamer-title">O MAIOR ACERVO DA WEB! O VERDADEIRO PARAÍSO PORNÔ!</h1>
+    </div>
+  </section>
+
+  <!-- MAIS ATRAÇÕES (3 blocos idênticos) -->
+  <section class="tf-more-4">
+    <div class="container">
+      <h2 class="tf-secbar"><span class="tf-secbar-ic" aria-hidden="true">🎬</span><span>MAIS ATRAÇÕES</span></h2>
+      <div class="tf-secbar-line"></div>
+
+      <% for (let i=0;i<3;i++){ %>
+        <div class="tf-more4-grid">
+          <% (attractions || []).slice(0,4).forEach(a => { %>
+            <article class="tf-more4-card">
+              <div class="tf-more4-logo"><% if (a.logo_url) { %><img src="<%= a.logo_url %>" alt="<%= a.name %>"><% } %></div>
+              <div class="tf-more4-banner">
+                <div class="tf-topline" style="background:<%= a.color || '#18a51b' %>"></div>
+                <img src="<%= a.image_url %>" alt="<%= a.name %>" loading="lazy"
+                     onerror="this.onerror=null;this.src='/img/placeholder-16x9.jpg'">
+              </div>
+              <div class="tf-more4-titlebar"><h3><%= a.title || a.name %></h3></div>
+              <% if (a.desc) { %><p class="tf-more4-desc"><%= a.desc %></p><% } %>
+              <div class="tf-more4-meta"><%= a.meta || (a.count ? (a.count + ' itens') : '') %></div>
+              <div class="tf-more4-ctas">
+                <a class="tf-btn-ghost-orn" href="<%= a.href || '#' %>">VEJA MAIS</a>
+                <a class="tf-btn-orn" href="/assine">ASSINE JÁ!</a>
+              </div>
+            </article>
+          <% }) %>
+        </div>
+      <% } %>
+    </div>
+  </section>
+
+  <!-- STRIP de categorias -->
+  <section class="attractions-strip" aria-label="Categorias">
+    <div class="container scroller" tabindex="0">
+      <% (categories || []).forEach(c => { %>
+        <a class="chip" href="<%= c.href %>"><%= c.name %></a>
+      <% }) %>
+    </div>
+  </section>
+
+  <!-- CTA banner -->
+  <section class="cta-banner">
+    <div class="container cta-banner-inner">
+      <div class="cta-text">
+        <h2>Garanta já o seu acesso!</h2>
+        <p>Assine agora e tenha acesso completo a todos os conteúdos exclusivos.</p>
+      </div>
+    </div>
+    <div class="cta-image"><img src="/hq/footer-geral.jpg" alt="Banner de Acesso"></div>
+  </section>
+</main>
+
+<footer class="site-footer" role="contentinfo">
+  <section class="footer-highlight">
+    <div class="container"><h2>ASSINE JÁ E ACESSE TODOS OS CONTEÚDOS!</h2></div>
+  </section>
+
+  <section class="footer-icons" aria-label="Diferenciais">
+    <div class="container footer-icons-grid">
+      <div class="footer-icon"><img src="/hq/tv.png" alt=""><p>Mais de 60 Atrações</p></div>
+      <div class="footer-icon"><img src="/hq/videos.png" alt=""><p>Mais de 5000 Horas de Conteúdo</p></div>
+      <div class="footer-icon"><img src="/hq/quadrinhos.png" alt=""><p>Centenas de Materiais</p></div>
+      <div class="footer-icon"><img src="/hq/terra.png" alt=""><p>Atualizações Diárias</p></div>
+      <div class="footer-icon"><img src="/hq/cadeado.png" alt=""><p>Assinatura Segura</p></div>
+      <div class="footer-icon"><img src="/hq/suporte.png" alt=""><p>Suporte 24h</p></div>
+    </div>
+  </section>
+
+  <section class="footer-bottom">
+    <div class="container footer-nav">
+      <nav aria-label="Links do rodapé">
+        <a href="/assine">ASSINE JÁ</a>
+        <a href="/login">ASSINANTES</a>
+        <a href="/duvidas" onclick="return openDuvidas(event)">DÚVIDAS</a>
+        <a href="/contato" onclick="return openContato(event)">CONTATO</a>
+      </nav>
+    </div>
+    <div class="container footer-credits">
+      <p>Copyright © 2025 - Seu Portal</p>
+      <p><a href="#">Política de Privacidade</a> | <a href="#">Termos de Uso</a></p>
+    </div>
+  </section>
+</footer>
+
+<!-- ============= MODAL DE DÚVIDAS ============= -->
+<div class="md-overlay" id="duvidas-overlay" hidden></div>
+<div class="md" id="duvidas-modal" role="dialog" aria-labelledby="md-title" aria-modal="true" hidden>
+  <button class="md-close" id="duvidas-close" type="button" aria-label="Fechar">×</button>
+  <h2 class="md-title" id="md-title">DÚVIDAS</h2>
+  <div class="md-body">
+    <p>Essa página visa esclarecer as dúvidas de quem deseja tornar-se assinante. Se você já é um assinante do site e possui alguma dúvida, pedimos que entre em contato através do e-mail <a href="mailto:erohq@erohq.com.br">erohq@erohq.com.br</a>.</p>
+
+    <h3>Dúvida 01</h3>
+    <p><strong>Quais as formas de pagamento que posso usar para me tornar um assinante? Posso pagar em qualquer dia da semana?</strong></p>
+    <p>Você pode realizar o pagamento por cartão de crédito ou PIX em qualquer dia da semana, inclusive feriados. Em qualquer hora do dia e da noite, você paga e já acessa imediatamente!</p>
+
+    <h3>Dúvida 02</h3>
+    <p><strong>Como recebo meus dados de acesso (nome de usuário e senha) para a área de assinantes? Em quanto tempo?</strong></p>
+    <p>O nome de usuário (que deve ser um e-mail válido) e a senha são escolhidos por você ao preencher o nosso formulário de pagamento. Todos os seus dados são mantidos em sigilo e o acesso ao site é liberado imediatamente após o seu pagamento ser confirmado.</p>
+
+    <h3>Dúvida 03</h3>
+    <p><strong>Terei acesso a todo o conteúdo sem qualquer limite ou restrição?</strong></p>
+    <p>Sim! Você terá acesso total ao nosso conteúdo de mais de 60 atrações incríveis e exclusivas. São mais de 5.000 horas de vídeos, milhares de fotos e centenas de histórias em quadrinhos e contos eróticos animados!</p>
+
+    <h3>Dúvida 04</h3>
+    <p><strong>Se eu optar por pagamento via cartão de crédito, o que aparecerá em minha fatura?</strong></p>
+    <p>Em sua fatura de cartão de crédito aparecerá um nome discreto: “Idealpag” ou “Instapay”. Garantimos total sigilo de seus dados.</p>
+
+    <h3>Dúvida 05</h3>
+    <p><strong>O Ero HQ é livre de vírus?</strong></p>
+    <p>Sim! Todo o site está em ambiente seguro (https) que garante a segurança dos dados enviados e recebidos pelo usuário. O site ainda é verificado e protegido por empresa líder mundial em segurança cibernética, e portanto 100% livre de vírus.</p>
+
+    <h3>Dúvida 06</h3>
+    <p><strong>Minha dúvida não se encontra respondida nessa página. O que faço agora?</strong></p>
+    <p>Nesse caso, entre em contato conosco através do e-mail <a href="mailto:erohq@erohq.com.br">erohq@erohq.com.br</a>.</p>
+  </div>
+  <div class="md-foot">Dúvidas</div>
+</div>
+
+
+<!-- Overlay do CONTATO -->
+<div class="md-overlay" id="contato-overlay" hidden></div>
+
+<!-- Modal CONTATO -->
+<div class="md" id="contato-modal" role="dialog" aria-labelledby="contato-title" aria-modal="true" hidden>
+  <button class="md-close" id="contato-close" type="button" aria-label="Fechar">×</button>
+  <h2 class="md-title" id="contato-title">CONTATO</h2>
+
+  <div class="md-body">
+    <p>
+      Em caso de dúvidas, sugestões, críticas e/ou cancelamento de assinatura, entre em contato com o suporte do
+      <strong>ERO HQ</strong> pelo e-mail:
+      <a href="mailto:erohq@erohq.com.br">erohq@erohq.com.br</a>
+    </p>
+
+    <p>
+      Temos uma equipe de suporte preparada e pronta para atendê-lo em qualquer dia e hora da semana. Será um prazer conversar com você!
+    </p>
+
+    <p>
+      Antes de entrar em contato, sugerimos que acesse a nossa página “Dúvidas” e verifique se a sua pergunta já não está respondida.
+    </p>
+
+    <p style="text-align:center; font-weight:700; margin-top:14px;">
+      Garantimos a sua resposta em no máximo 12 horas!
+    </p>
+  </div>
+
+  <div class="md-foot">Contato</div>
+</div>
+
+<!-- ============= SCRIPTS ÚNICOS ============= -->
+<script>
+  // Carrossel horizontal
+  (function(){
+    const carousel = document.querySelector('.tf-at-carousel');
+    if (!carousel) return;
+    const track = carousel.querySelector('.tf-at-track');
+    const prev  = carousel.querySelector('.at-btn.prev');
+    const next  = carousel.querySelector('.at-btn.next');
+    function pageWidth(){ return Math.max(track.clientWidth * 0.92, 320); }
+    prev && prev.addEventListener('click', () => track.scrollBy({ left: -pageWidth(), behavior: 'smooth' }));
+    next && next.addEventListener('click', () => track.scrollBy({ left:  pageWidth(), behavior: 'smooth' }));
+  })();
+
+  // Oculta/mostra faixa laranja conforme rolagem
+  (function(){
+    let last = window.scrollY;
+    window.addEventListener('scroll', () => {
+      const y = window.scrollY;
+      if (y > last && y > 120) document.body.classList.add('hide-strip');
+      else document.body.classList.remove('hide-strip');
+      last = y;
+    }, {passive:true});
+  })();
+
+  // Hambúrguer mobile
+  (function(){
+    const btn = document.querySelector('.mh-btn');
+    const drop = document.getElementById('mh-drop');
+    const backdrop = document.querySelector('.mh-backdrop');
+    if(!btn || !drop || !backdrop) return;
+    function open(){ btn.setAttribute('aria-expanded','true'); drop.hidden=false; backdrop.hidden=false; drop.classList.add('is-open'); backdrop.classList.add('is-open'); document.addEventListener('keydown', onEsc); }
+    function close(){ btn.setAttribute('aria-expanded','false'); drop.classList.remove('is-open'); backdrop.classList.remove('is-open'); setTimeout(()=>{ drop.hidden=true; backdrop.hidden=true; },180); document.removeEventListener('keydown', onEsc); }
+    function toggle(){ (btn.getAttribute('aria-expanded') === 'true') ? close() : open(); }
+    function onEsc(e){ if(e.key === 'Escape') close(); }
+    btn.addEventListener('click', toggle);
+    backdrop.addEventListener('click', close);
+    drop.addEventListener('click', e => { if(e.target.tagName === 'A') close(); });
+  })();
+
+  // Modal Dúvidas (função global para usar em qualquer link)
+  function openDuvidas(event){
+    if (event) event.preventDefault();
+    const overlay = document.getElementById('duvidas-overlay');
+    const modal   = document.getElementById('duvidas-modal');
+    const closeBt = document.getElementById('duvidas-close');
+    if (!overlay || !modal || !closeBt) { window.location.href = '/duvidas'; return true; }
+
+    function close(){
+      overlay.hidden = true; modal.hidden = true;
+      document.body.classList.remove('md-open');
+      document.removeEventListener('keydown', onEsc);
+    }
+    function onEsc(e){ if (e.key === 'Escape') close(); }
+
+    overlay.hidden = false; modal.hidden = false;
+    document.body.classList.add('md-open');
+    closeBt.focus();
+    overlay.onclick = close;
+    closeBt.onclick = close;
+    document.addEventListener('keydown', onEsc);
+    return false; // impede navegação do <a>
+  }
+
+  // Delegação extra: qualquer link para /duvidas abre o modal
+  document.addEventListener('click', function(e){
+    const a = e.target.closest('a[href="/duvidas"]');
+    if (!a) return;
+    if (openDuvidas(e) === false) e.preventDefault();
+  });
+
+
+   function openContato(event){
+    if (event) event.preventDefault();
+
+    const overlay = document.getElementById('contato-overlay');
+    const modal   = document.getElementById('contato-modal');
+    const closeBt = document.getElementById('contato-close');
+
+    // Fallback: se o modal não existir, vai para /contato
+    if (!overlay || !modal || !closeBt) { window.location.href = '/contato'; return true; }
+
+    function close(){
+      overlay.hidden = true;
+      modal.hidden = true;
+      document.body.classList.remove('md-open');
+      document.removeEventListener('keydown', onEsc);
+    }
+    function onEsc(e){ if (e.key === 'Escape') close(); }
+
+    overlay.hidden = false;
+    modal.hidden   = false;
+    document.body.classList.add('md-open');
+    closeBt.focus();
+
+    overlay.onclick = close;
+    closeBt.onclick = close;
+    document.addEventListener('keydown', onEsc);
+
+    return false; // impede a navegação do <a>
+  }
+
+  // Delegação: QUALQUER link para /contato abre o modal
+  document.addEventListener('click', function(e){
+    const a = e.target.closest('a[href="/contato"]');
+    if (!a) return;
+    if (openContato(e) === false) e.preventDefault();
+  });
+</script>
+
+</body>
+</html>

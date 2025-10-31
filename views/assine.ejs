@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title><%= title || "Assine Já" %></title>
+<link rel="stylesheet" href="/css/site.css">
+<style>
+  :root{
+    --prim:#ff7a00;
+    --prim2:#ff3c00;
+    --cinza:#f2f2f2;
+    --cinzaB:#e6e6e6;
+    --texto:#333;
+  }
+  body{background:#eee;font-family:Arial,Helvetica,sans-serif;color:var(--texto);}
+
+  /* faixa topo */
+  .ass-top{background:linear-gradient(180deg,#fff, #f7f7f7); border-bottom:1px solid #ddd;}
+  .ass-top .container{max-width:1180px;margin:0 auto;padding:18px 16px; text-align:center;}
+  .ass-top h1{margin:0;color:#d63b00;font-size:38px;letter-spacing:.5px;text-transform:uppercase;}
+  .ass-top .sub{margin:6px 0 0;font-weight:800;font-size:20px;color:#1b1b1b}
+  .ass-top .gar{margin-top:8px;color:#0a9c29;font-weight:900;text-decoration:underline;}
+
+  .container{max-width:1180px;margin:18px auto;padding:0 12px;display:grid;grid-template-columns: 320px 1fr;gap:18px}
+
+  /* coluna de vantagens */
+  .vantagens{background:#fff;border:1px solid #ddd;border-radius:6px;padding:14px}
+  .vantagens h2{margin:0 0 10px; color:#ff6a00; text-transform:uppercase; font-size:22px; text-shadow:0 1px 0 #fff}
+  .vantagens ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+  .vantagens li{display:flex;align-items:center;gap:10px;border-bottom:1px solid #eee;padding:8px 0}
+  .vantagens li:last-child{border-bottom:0}
+  .vantagens .ic{width:22px;height:22px;border-radius:4px;background:linear-gradient(#ffa138,var(--prim));display:grid;place-items:center;color:#fff;font-weight:900}
+
+  /* coluna principal */
+  .content{display:grid;gap:16px}
+
+  .step{background:#fff;border:1px solid #ddd;border-radius:6px}
+  .step-hd{display:flex;align-items:center;gap:10px;padding:12px 14px;background:#f3f3f3;border-bottom:1px solid #ddd; font-weight:900; text-transform:uppercase; color:#5b5b5b}
+  .badge{width:26px;height:26px;border-radius:50%;background:linear-gradient(#ffa138,var(--prim));color:#fff;display:grid;place-items:center;font-weight:900}
+
+  /* bloco plano com borda arredondada e leve degradê */
+  .plan-wrap{padding:16px}
+  .plan-row{position:relative;display:grid;grid-template-columns:auto 1fr auto;align-items:center;
+            gap:12px;background:linear-gradient(#fff, #f5f5f5); border:1px solid #d9d9d9;border-radius:8px;
+            padding:10px 12px;margin-bottom:12px; box-shadow:inset 0 1px 0 #fff}
+  .plan-row .left{display:flex;align-items:center;gap:10px}
+  .plan-row input[type=radio]{width:20px;height:20px}
+  .plan-title{font-weight:900;letter-spacing:.3px}
+  .plan-price{font-size:32px; font-weight:900; color:#4b4b4b}
+  .plan-cents{font-size:.6em;vertical-align:top}
+  .pay-ic{position:absolute;right:10px;top:-12px;background:#fff;border:1px solid #ddd;border-radius:8px;padding:4px 8px;display:flex;gap:6px;align-items:center}
+  .pay-ic img{height:18px}
+
+  /* formulário cinza com “bevel” */
+  .form-wrap{padding:18px}
+  .box{background:linear-gradient(#f4f4f4,#e7e7e7);border:1px solid #d1d1d1;border-radius:8px; padding:16px; box-shadow:inset 0 1px 0 #fff}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  label.lbl{display:block;font-size:13px;font-weight:800;color:#555;margin:8px 0 6px}
+  .inp{width:100%;padding:12px 14px;border-radius:10px;border:1px solid #cfcfcf;background:#fff; box-shadow:inset 0 2px 3px rgba(0,0,0,.06)}
+  .hint{font-size:12px;color:#666;margin-top:8px;text-align:center}
+
+  .cta-line{text-align:center;padding:8px 0 20px}
+  .btn-lg{display:inline-flex;align-items:center;gap:10px;padding:14px 26px;border-radius:10px;color:#fff;border:1px solid rgba(0,0,0,.1);
+          background:linear-gradient(#ffa138,var(--prim)); box-shadow:0 10px 24px rgba(255,106,0,.35), inset 0 2px 0 rgba(255,255,255,.25);
+          font-weight:900;text-transform:uppercase;font-size:22px}
+  .btn-lg:hover{transform:translateY(-1px)}
+  .lock{width:22px;height:22px;background:#fff2;border-radius:6px;display:grid;place-items:center}
+
+  @media (max-width: 960px){
+    .container{grid-template-columns:1fr}
+  }
+</style>
+</head>
+<body>
+
+  <section class="ass-top">
+    <div class="container" style="display:block">
+      <h1>ASSINE JÁ!</h1>
+      <div class="sub">LIBERAÇÃO IMEDIATA DO ACESSO!</div>
+      <div class="gar">GARANTIDO!</div>
+      <div style="margin-top:12px;background:linear-gradient(90deg,#ffa138,var(--prim));color:#fff;padding:10px 14px;border-radius:6px;font-weight:900;text-shadow:0 1px 0 rgba(0,0,0,.2)">
+        É muito simples ser um assinante. Tenha acesso a mais de <b>60 Atrações Incríveis!</b>
+      </div>
+    </div>
+  </section>
+
+  <div class="container">
+    <!-- coluna vantagens -->
+    <aside class="vantagens">
+      <h2>Vantagens aos assinantes</h2>
+      <ul>
+        <li><span class="ic">✓</span> Mais de 60 Atrações</li>
+        <li><span class="ic">✓</span> +5000 horas de vídeos</li>
+        <li><span class="ic">✓</span> Centenas de quadrinhos</li>
+        <li><span class="ic">✓</span> Downloads ilimitados</li>
+        <li><span class="ic">✓</span> Atualizações diárias</li>
+        <li><span class="ic">✓</span> Compatível com dispositivos</li>
+        <li><span class="ic">✓</span> Liberação imediata do acesso</li>
+        <li><span class="ic">✓</span> 100% seguro</li>
+        <li><span class="ic">✓</span> Sigilo e discrição</li>
+      </ul>
+    </aside>
+
+    <!-- coluna principal -->
+    <section class="content">
+
+      <!-- Passo 1 -->
+      <div class="step">
+        <div class="step-hd"><span class="badge">1</span> Escolha seu plano de assinatura</div>
+        <div class="plan-wrap">
+          <div class="plan-row">
+            <div class="left">
+              <input type="radio" name="plano" id="plano_pix">
+              <label for="plano_pix" class="plan-title">1 MÊS DE ACESSO</label>
+            </div>
+            <div></div>
+            <div class="plan-price">39,<span class="plan-cents">90</span></div>
+            <div class="pay-ic"><img src="hq/icon-PX.jpg" alt="Pix"></div>
+          </div>
+
+          <div class="plan-row">
+            <div class="left">
+              <input type="radio" name="plano" id="plano_cc">
+              <label for="plano_cc" class="plan-title">1 MÊS DE ACESSO</label>
+            </div>
+            <div></div>
+            <div class="plan-price">39,<span class="plan-cents">90</span></div>
+            <div class="pay-ic"><img src="hq/icon-CC.jpg" alt="Cartão"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Passo 2 -->
+      <div class="step">
+        <div class="step-hd"><span class="badge">2</span> Escolha seus dados de acesso</div>
+        <div class="form-wrap">
+          <div class="box">
+            <div class="grid2">
+              <div>
+                <label class="lbl">Nome e Sobrenome</label>
+                <input class="inp" type="text" placeholder="Digite seu nome e sobrenome">
+              </div>
+              <div>
+                <label class="lbl">CPF</label>
+                <input class="inp" type="text" placeholder="Digite seu CPF">
+              </div>
+              <div style="grid-column:1/-1">
+                <label class="lbl">E-mail (será o seu login de acesso)</label>
+                <input class="inp" type="email" placeholder="Digite seu e-mail">
+              </div>
+              <div style="grid-column:1/-1">
+                <label class="lbl">Senha (de 6 a 12 caracteres, somente letras e números)</label>
+                <input class="inp" type="password" placeholder="Digite sua senha">
+              </div>
+            </div>
+          </div>
+          <div class="hint">Confira os seus dados antes de clicar no botão abaixo.</div>
+          <div class="cta-line">
+            <a href="#" class="btn-lg"><span class="lock">🔒</span> ASSINAR AGORA</a>
+          </div>
+        </div>
+      </div>
+
+    </section>
+  </div>
+</body>
+</html>

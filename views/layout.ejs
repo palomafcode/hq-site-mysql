@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="utf-8" />
+  <title><%= title || "ERO HQ" %></title>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <link rel="preconnect" href="/" />
+  <link rel="stylesheet" href="/css/site.css">
+</head>
+<body>
+  <header class="tf-header">
+  <!-- Barra superior branca com logo + tabs + CTAs -->
+  <div class="tf-nav">
+    <div class="container tf-nav-inner">
+      <a href="/" class="tf-logo">
+        <span class="tf-logo-mark"><img src="/hq/logosite.jpg. alt=">
+      </a>
+      <nav class="tf-tabs">
+        <a href="/" class="tf-tab">Home</a>
+        <a href="/downloads" class="tf-tab">Downloads</a>
+        <a href="/duvidas" class="tf-tab">Dúvidas</a>
+        <a href="/contato" class="tf-tab">Contato</a>
+      </nav>
+      <div class="tf-ctas">
+        <a href="/assinantes" class="tf-btn tf-btn-ghost">ASSINANTES</a>
+        <a href="/assine" class="tf-btn tf-btn-primary">ASSINE JÁ</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Faixa laranja “MENU DE ATRAÇÕES” -->
+  
+</header>
+
+
+  
+
+  <div id="age-gate" class="age-gate hidden">
+    <div class="age-card">
+      <h2>Conteúdo adulto +18</h2>
+      <p>Ao entrar você confirma ser maior de 18 anos.</p>
+      <div class="row">
+        <button class="btn-outline" onclick="location.href='https://www.safernet.org.br'">Sair</button>
+        <button class="btn" onclick="document.getElementById('age-gate').classList.add('hidden'); localStorage.setItem('age_ok','1');">Entrar</button>
+      </div>
+    </div>
+  </div>
+  <script>
+    if (!localStorage.getItem('age_ok')) document.getElementById('age-gate').classList.remove('hidden');
+  </script>
+</body>
+</html>
