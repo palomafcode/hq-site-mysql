@@ -1,6 +1,7 @@
 // server.js (ESM)
 import express from "express";
-import bcrypt from "bcrypt";
+import bcrypt from "bcryptjs";
+
 import path from "path";
 import { fileURLToPath } from "url";
 import dotenv from "dotenv";
