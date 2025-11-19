@@ -462,7 +462,7 @@ app.post("/checkout/process", async (req, res) => {
       value: Math.round(valor * 100),
       payer_name: name,
       payer_national_registration: cpf,
-      webhook_url: "https://seu-site.com/webhook/pushinpay"
+      webhook_url: "https://erohq.com.br//webhook/pushinpay"
     };
 
     const response = await axios.post(
@@ -517,10 +517,25 @@ if (data.status === "created") {
 });
 
 
-app.post("/webhook/pushinpay", async (req, res) => {
+app.post("/webhook/pushinpay", (req, res) => {
+  const token = req.headers["x-pushinpay-token"];
+
+  if (!token || token !== process.env.PUSHINPAY_WEBHOOK_TOKEN) {
+    console.log("TOKEN INVÁLIDO NO WEBHOOK");
+    return res.sendStatus(403);
+  }
+
   console.log("Webhook recebido:", req.body);
+
+  // Aqui você valida o status
+  if (req.body.status === "paid") {
+    console.log("Pagamento confirmado:", req.body.id);
+    // Aqui você atualiza no banco se quiser
+  }
+
   res.sendStatus(200);
 });
+
 
 const PORT = process.env.PORT || 3000;
 app.listen(PORT, () => console.log("Servidor no ar na porta", PORT));
