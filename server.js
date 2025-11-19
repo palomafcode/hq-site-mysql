@@ -7,10 +7,13 @@ import { fileURLToPath } from "url";
 import dotenv from "dotenv";
 import mysql from "mysql2/promise";
 
+
 dotenv.config();
+console.log("Iniciando servidor HQ...");
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
+
 
 const app = express();
 app.set("view engine", "ejs");
@@ -18,9 +21,31 @@ app.set("views", path.join(__dirname, "views"));
 
 // --------------------- Middlewares ---------------------
 app.use(express.urlencoded({ extended: true }));
+app.use(express.json()); // <--- ADICIONA ISSO
 
 // estáticos
 app.use(express.static(path.join(__dirname, "public")));
+app.use("/hq", express.static(path.join(__dirname, "public", "hq")));
+app.use("/banners", express.static(path.join(__dirname, "public", "banners")));
+app.use("/css", express.static(path.join(__dirname, "public", "css")));
+
+
+// --------------------- Middlewares ---------------------
+// depois dos static / json / urlencoded
+app.use((req, res, next) => {
+  // se ninguém definiu, deixa como null
+  if (typeof res.locals.mensagemErro === "undefined") {
+    res.locals.mensagemErro = null;
+  }
+  next();
+});
+
+app.get("/ping", (req, res) => {
+  res.send("pong");
+});
+
+// estáticos
+
 app.use("/hq", express.static(path.join(__dirname, "public", "hq")));
 app.use("/banners", express.static(path.join(__dirname, "public", "banners")));
 app.use("/css", express.static(path.join(__dirname, "public", "css")));
@@ -293,8 +318,13 @@ app.get("/", async (_req, res) => {
   });
 });
 
-app.get("/assine", (_req, res) => {
-  res.render("assine", { title: "Assine Já" });
+app.get("/assine", (req, res) => {
+  res.render("assine", {
+    title: "Assine Já",
+    plano: "Ero Premium",           // exemplo
+    valor: 2,               // exemplo
+    mensagemErro: null
+  });
 });
 
 // rotas “de mentira” só para não quebrar se alguém acessar direto
@@ -418,28 +448,79 @@ app.get("/c/:categoria", (req, res) => {
   });
 });
 
-// --------------------- Boot ---------------------------
+
+
+import axios from "axios";
+
+app.post("/checkout/process", async (req, res) => {
+  try {
+    const { name, email, cpf, password, plano } = req.body;
+
+    const valor = 2.00;
+
+    const payload = {
+      value: Math.round(valor * 100),
+      payer_name: name,
+      payer_national_registration: cpf,
+      webhook_url: "https://seu-site.com/webhook/pushinpay"
+    };
+
+    const response = await axios.post(
+      process.env.PUSHINPAY_ENDPOINT,
+      payload,
+      {
+        headers: {
+          Authorization: `Bearer ${process.env.PUSHINPAY_API_KEY}`,
+          "Content-Type": "application/json",
+        }
+      }
+    );
+
+    const data = response.data;
+
+    console.log("Resposta PushInPay:", data);
+
+    if (data.status === "paid") {
+      return res.redirect("/checkout/sucesso");
+    }
+if (data.status === "created") {
+  return res.render("qrcode", {
+    qrCodeBase64: data.qr_code_base64,
+    qrCode: data.qr_code
+  });
+}
+
+    if (data.status === "created") {
+      // aqui você pode exibir a tela do QR Code
+      return res.send(`
+        <h1>Pagamento via PIX</h1>
+        <p>Escaneie o QR Code para pagar:</p>
+        <img src="${data.qr_code_base64}" style="width:300px;">
+        <p>Ou copie o código PIX:</p>
+        <textarea style="width:100%;height:120px;">${data.qr_code}</textarea>
+      `);
+    }
+
+    return res.render("assine", {
+      title: "Assine Já",
+      mensagemErro: "Não foi possível gerar o PIX. Tente novamente."
+    });
+
+  } catch (err) {
+    console.error("Erro PushInPay:", err.response?.data || err.message);
+
+    return res.render("assine", {
+      title: "Assine Já",
+      mensagemErro: "Erro ao processar pagamento."
+    });
+  }
+});
+
+
+app.post("/webhook/pushinpay", async (req, res) => {
+  console.log("Webhook recebido:", req.body);
+  res.sendStatus(200);
+});
+
 const PORT = process.env.PORT || 3000;
 app.listen(PORT, () => console.log("Servidor no ar na porta", PORT));
-
-/*
--- TABELAS SUGERIDAS ------------------------------------
-CREATE TABLE IF NOT EXISTS users (
-  id INT AUTO_INCREMENT PRIMARY KEY,
-  name VARCHAR(120) NOT NULL,
-  email VARCHAR(160) NOT NULL UNIQUE,
-  cpf VARCHAR(20),
-  password_hash VARCHAR(255) NOT NULL,
-  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
-  updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
-);
-
--- Usuário de teste (senha 123456):
-INSERT INTO users (name, email, cpf, password_hash)
-VALUES (
-  'Usuário Teste',
-  'teste@teste.com',
-  '000.000.000-00',
-  '$2b$10$5U6gk8N1D3Y7n3CkQ0Gz7O6LwV3C3pZ4X2mG2w1R0XqCw6T6F4b2G'
-);
-*/
